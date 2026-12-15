@@ -45,3 +45,41 @@ html, body, app-root {
 .mat-select-panel {
   max-height: 2560px !important;
 }
+
+// Let the result list use the full width of the window instead of the fixed
+// bootstrap container width (see .container in app.component.scss). The 15px
+// side padding has to be removed: mat-table uses box-sizing: content-box, so
+// the container content would be wider than the window and add a scrollbar.
+.container {
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+// Column layout. The table lays out its cells with flexbox (flex: 1 for every
+// cell). Default column order: 1 details, 2 time, 3 sender, 4 recipient, 5 tags.
+//
+// - every column keeps a readable minimum width (150px); this also keeps the
+//   time/tags headers on a single line so the page does not become taller than
+//   the window (which produced a vertical scrollbar);
+// - the details column stays compact (it only holds icon buttons);
+// - sender and recipient have no minimum and a large flex-grow, so they absorb
+//   the extra space when the window is made larger.
+mat-cell,
+mat-header-cell {
+  min-width: 150px;
+  white-space: nowrap;
+}
+
+mat-cell:nth-child(1),
+mat-header-cell:nth-child(1) {
+  min-width: 6rem;
+}
+
+mat-cell:nth-child(3),
+mat-cell:nth-child(4),
+mat-header-cell:nth-child(3),
+mat-header-cell:nth-child(4) {
+  min-width: 0;
+  flex-grow: 5;
+}
